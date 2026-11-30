@@ -1,0 +1,4 @@
+Wired connection 1:aaaaaaaa-0000-4000-8000-000000000001:802-3-ethernet:yes
+tailscale0:aaaaaaaa-0000-4000-8000-000000000002:tun:yes
+Example\:Home:aaaaaaaa-0000-4000-8000-000000000011:802-11-wireless:yes
+Guest Net:aaaaaaaa-0000-4000-8000-000000000012:802-11-wireless:no

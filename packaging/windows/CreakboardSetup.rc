@@ -1,0 +1,40 @@
+#include "resource_ids.h"
+#include "build/version_autogen.h"
+
+IDI_APPICON ICON "build/creakboard.ico"
+
+1 24 "CreakboardSetup.manifest"
+
+IDR_INSTALL_PS1    RCDATA "build/install.ps1"
+IDR_UNINSTALL_PS1  RCDATA "build/uninstall.ps1"
+IDR_WHEEL          RCDATA "build/wheel.whl"
+IDR_ICON_FILE      RCDATA "build/creakboard.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     CB_VER_MAJOR,CB_VER_MINOR,CB_VER_PATCH,CB_VER_BUILD
+PRODUCTVERSION  CB_VER_MAJOR,CB_VER_MINOR,CB_VER_PATCH,CB_VER_BUILD
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Donald Mellinger (EverySynthetic)\0"
+            VALUE "FileDescription",  "Creakboard Setup\0"
+            VALUE "FileVersion",      CB_VERSION_STR "\0"
+            VALUE "InternalName",     "CreakboardSetup\0"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 Donald Mellinger (EverySynthetic)\0"
+            VALUE "OriginalFilename", "CreakboardSetup.exe\0"
+            VALUE "ProductName",      "Creakboard\0"
+            VALUE "ProductVersion",   CB_VERSION_STR "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

@@ -1,0 +1,4 @@
+enp3s0:ethernet:connected
+ibp4s0:infiniband:connected
+tailscale0:tun:connected (externally)
+lo:loopback:connected (externally)

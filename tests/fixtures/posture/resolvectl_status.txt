@@ -1,0 +1,28 @@
+Global
+           Protocols: +LLMNR +mDNS -DNSOverTLS DNSSEC=no/unsupported
+    resolv.conf mode: stub
+Fallback DNS Servers: 203.0.113.9#dns.example.test 2001:db8:fe::9#dns.example.test
+                      203.0.113.10#fallback.example.test
+                      2001:db8:fe::10#fallback.example.test
+
+Link 4 (ibp4s0)
+    Current Scopes: LLMNR/IPv4 LLMNR/IPv6 mDNS/IPv4 mDNS/IPv6
+         Protocols: -DefaultRoute +LLMNR +mDNS -DNSOverTLS DNSSEC=no/unsupported
+     Default Route: no
+
+Link 2 (enp3s0)
+    Current Scopes: DNS LLMNR/IPv4 LLMNR/IPv6 mDNS/IPv4 mDNS/IPv6
+         Protocols: +DefaultRoute +LLMNR +mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.0.2.1
+       DNS Servers: 192.0.2.1 2001:db8:1::53
+                    192.0.2.2#resolver.example.test
+     Default Route: yes
+
+Link 3 (tailscale0)
+    Current Scopes: DNS
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 100.64.0.53
+       DNS Servers: 100.64.0.53 fd00:7a:115c::53
+        DNS Domain: example.ts.net ~0.e.1.a.c.5.1.1.a.7.d.f.ip6.arpa
+                    ~100.100.in-addr.arpa ~101.100.in-addr.arpa
+                    ~102.100.in-addr.arpa ~103.100.in-addr.arpa

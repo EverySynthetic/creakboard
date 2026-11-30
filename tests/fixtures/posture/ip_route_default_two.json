@@ -1,0 +1,1 @@
+[{"dst":"default","gateway":"192.0.2.1","dev":"enp3s0","protocol":"dhcp","prefsrc":"192.0.2.119","metric":100,"flags":[]},{"dst":"default","gateway":"198.51.100.1","dev":"wlan0","protocol":"dhcp","prefsrc":"198.51.100.20","metric":600,"flags":[]},{"dst":"default","dev":"wg0","scope":"link","metric":50,"flags":[]}]

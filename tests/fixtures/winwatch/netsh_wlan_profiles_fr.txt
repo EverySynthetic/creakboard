@@ -1,0 +1,10 @@
+Profils sur l'interface Wi-Fi :
+
+Profils de stratégie de groupe (lecture seule)
+---------------------------------
+    <Aucun>
+
+Profils utilisateur
+-------------
+    Profil Tous les utilisateurs     : Cafe
+    Profil Tous les utilisateurs     : Lab

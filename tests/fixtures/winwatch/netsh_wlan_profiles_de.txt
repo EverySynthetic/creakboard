@@ -1,0 +1,10 @@
+Profile auf der Schnittstelle WLAN:
+
+Gruppenrichtlinienprofile (schreibgeschützt)
+---------------------------------
+    <Keine>
+
+Benutzerprofile
+-------------
+    Profil für alle Benutzer     : Cafe
+    Profil für alle Benutzer     : Lab

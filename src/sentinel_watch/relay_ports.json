@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "ports": [
+    {"port": 22, "why": "SSH remote shell", "clients": ["ssh", "autossh"]},
+    {"port": 23, "why": "Telnet remote shell", "clients": ["telnet"]},
+    {"port": 2222, "why": "alternate SSH remote shell", "clients": ["ssh", "autossh"]},
+    {"port": 3389, "why": "RDP remote desktop", "clients": ["xfreerdp", "remmina", "wlfreerdp"]},
+    {"port": 5900, "why": "VNC remote desktop", "clients": ["vncviewer", "remmina", "xtigervncviewer"]},
+    {"port": 9001, "why": "Tor relay port", "clients": ["tor"]},
+    {"port": 9030, "why": "Tor directory port", "clients": ["tor"]},
+    {"port": 9050, "why": "Tor SOCKS proxy", "clients": ["tor"]},
+    {"port": 9150, "why": "Tor Browser SOCKS proxy", "clients": ["tor", "firefox"]}
+  ]
+}

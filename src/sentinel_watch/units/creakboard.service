@@ -1,0 +1,23 @@
+[Unit]
+Description=Creakboard: read-only scan of this machine against its baseline
+
+[Service]
+Type=oneshot
+# TEMPLATE: replace @CREAKBOARD_BIN@ with the absolute path of your creakboard command (`command -v creakboard`; pipx and `pip install --user`
+# put it at ~/.local/bin/creakboard). See the README, section 'Hourly timer'.
+# 'run' = scan + one-page report + push of NEW alerts if ~/.config/creakboard/notify.json exists. Exit 3 means no usable baseline (NOT clean); exit 4 means it found at least one alert (it was
+# pushed through notify if you configured one), which is a result, not a failure of the service.
+ExecStart=@CREAKBOARD_BIN@ run
+SuccessExitStatus=3 4
+Nice=10
+# The collectors are read-only; the program writes only into its own state folder, and sends a push only if you configured one. These limits are the part of the sandbox
+# that still lets it SEE the machine. Do NOT add ProtectSystem, ProtectHome, PrivateTmp, PrivateDevices, ProtectKernel* or
+# ProtectControlGroups here: in a USER service any of them puts it in a private user namespace, which cannot read other
+# processes' /proc/PID/fd, so every listener loses its owner and looks "changed" (found by running it for real, 2026-10-10).
+# A root-installed system unit can have both; that variant is not shipped yet. tests/check_unit_visibility.py proves the count.
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+# AF_NETLINK is for the posture checks: `ip route` and `ip neigh` ask the kernel over netlink (read only; no packet is sent).
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=yes
+MemoryDenyWriteExecute=yes

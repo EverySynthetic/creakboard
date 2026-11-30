@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creakboard"
+version = "0.6.8"
+description = "Local, read-only watcher for Linux: what changed since your baseline, known PHP and Ollama holes, and what AI tools left behind"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE.txt"]
+authors = [{ name = "EverySynthetic LLC" }]
+keywords = ["security", "ai-agents", "mcp", "audit", "baseline", "read-only"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+    "Topic :: System :: Monitoring",
+    # Safety catch: PyPI refuses uploads of a package carrying this classifier. Remove it deliberately when publishing is decided.
+    "Private :: Do Not Upload",
+]
+
+[project.scripts]
+creakboard = "sentinel_watch.scan:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["sentinel_watch"]
+
+[tool.setuptools.package-data]
+sentinel_watch = ["advisories.json", "relay_ports.json", "units/*.service", "units/*.timer"]

@@ -1,0 +1,11 @@
+# Constructed sample, not captured from a machine.
+Perfiles en la interfaz Wi-Fi:
+
+Perfiles de directiva de grupo (solo lectura)
+---------------------------------
+    <Ninguno>
+
+Perfiles de usuario
+-------------
+    Perfil de todos los usuarios     : Cafe
+    Perfil de todos los usuarios     : Lab

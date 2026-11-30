@@ -1,0 +1,2 @@
+802-11-wireless.ssid:CafeOpen
+connection.autoconnect:yes

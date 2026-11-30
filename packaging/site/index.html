@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>Creakboard</title>
+<meta name="description" content="Creakboard: a free, local, read-only watcher for Linux. What changed since your baseline, and checks for PHP2Shell and three Ollama holes. Nothing leaves your machine.">
+<link rel="canonical" href="https://everysynthetic.org/creakboard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Every Synthetic">
+<meta property="og:title" content="Creakboard: a creaky floorboard for your Linux machine">
+<meta property="og:description" content="Free, local and read-only. See what changed on your Linux machine since your baseline, and check PHP and Ollama for this week's holes. Nothing about you leaves your machine.">
+<meta property="og:url" content="https://everysynthetic.org/creakboard/">
+<meta property="og:image" content="https://everysynthetic.org/creakboard/creakboard_preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="A dark wooden floor beside a closet door. On one board a footprint sits where the wood grain turns into glowing copper circuit traces.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://everysynthetic.org/creakboard/creakboard_preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' text-anchor='middle' fill='%23b87333'%3ECB%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#080808;--bg2:#111111;--bg3:#171513;--copper:#b87333;--copper-light:#d4924a;--copper-dim:#7a4d22;--text:#e8e0d0;--text-dim:#a39886;--line:#2a2420;--red:#e0705a;
+--mono:"Share Tech Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--serif:Lora,Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.7 var(--serif)}
+a{color:var(--copper-light);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--copper-light);outline-offset:3px}
+main{max-width:860px;margin:0 auto;padding:0 16px 64px}
+header.hero{padding:72px 0 40px;border-bottom:1px solid var(--copper-dim)}
+.tag{font:0.78rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--copper);margin-bottom:20px}
+h1{font:400 clamp(2rem,6vw,3.2rem)/1.15 var(--serif);margin-bottom:18px}
+h1 em{color:var(--copper);font-style:normal}
+.sub{color:var(--text-dim);font-size:1.08rem;max-width:44rem}
+h2{font:400 1.7rem/1.25 var(--serif);margin:56px 0 14px}
+h2 .n{font:0.8rem var(--mono);color:var(--copper);letter-spacing:.15em;display:block;margin-bottom:6px;text-transform:uppercase}
+h3{font:1.05rem var(--mono);color:var(--copper-light);margin:28px 0 8px;letter-spacing:.02em}
+p{margin:10px 0}
+ul{margin:10px 0 10px 1.2rem}
+li{margin:6px 0}
+code{font-family:var(--mono);font-size:.92em;background:var(--bg3);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.install{margin:28px 0 10px;background:var(--bg2);border:1px solid var(--copper-dim);border-radius:8px;padding:14px 14px 12px}
+.install .label{font:0.75rem var(--mono);color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.cmd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cmd pre{flex:1 1 300px;margin:0;font:0.95rem var(--mono);color:var(--text);white-space:pre-wrap;word-break:break-all;padding:6px 0}
+button.copy{font:0.85rem var(--mono);background:transparent;color:var(--copper-light);border:1px solid var(--copper-dim);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer}
+button.copy:hover{border-color:var(--copper)}
+.small{font-size:.92rem;color:var(--text-dim)}
+.limits{border-left:3px solid var(--copper);padding:4px 0 4px 16px;margin:22px 0}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 18px 12px;margin:18px 0}
+.card.alert{border-color:var(--copper-dim)}
+.badge{display:inline-block;font:0.72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:1px 9px;margin-right:6px;vertical-align:2px}
+.b-crit{color:var(--red)}.b-ai{color:var(--copper-light)}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0}
+dl.facts dt{font:0.85rem var(--mono);color:var(--text-dim);padding-top:3px}
+dl.facts dd{margin:0}
+ol.steps{margin:14px 0 0 1.4rem}
+ol.steps li{margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.grid .card{margin:0}
+.grid h3{margin-top:12px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--mono);color:var(--text);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--copper)}
+details[open] summary::before{content:"- "}
+.price{font:1.05rem var(--mono);color:var(--copper-light)}
+.plan .price{margin-bottom:0}
+.plan ul{margin-left:1.1rem;font-size:.95rem}
+.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+a.btn{display:inline-block;font:0.9rem var(--mono);text-decoration:none;color:var(--bg);background:var(--copper);border:1px solid var(--copper);border-radius:6px;padding:9px 14px;min-height:40px}
+a.btn:hover{background:var(--copper-light)}
+.plans-top{border:1px solid var(--copper);border-radius:8px;padding:10px 18px 12px;margin:14px 0;background:var(--bg2)}
+.plans-top p{margin:6px 0}
+.plans-top .buy a.btn{margin:4px 6px 4px 0}
+.cancel{border:2px solid var(--copper);border-radius:8px;padding:10px 18px;margin:18px 0;background:var(--bg2)}
+.cancel p{margin:6px 0}
+a.btn.ghost{color:var(--copper);background:transparent}
+a.btn.ghost:hover{color:var(--bg);background:var(--copper)}
+footer{max-width:860px;margin:0 auto;padding:28px 16px 48px;border-top:1px solid var(--copper-dim);color:var(--text-dim);font-size:.92rem}
+@media (max-width:560px){body{font-size:16px}dl.facts{grid-template-columns:1fr}dl.facts dt{padding-top:8px}header.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="tag">Every Synthetic · Open source · Linux beta</p>
+  <h1>A creaky floorboard for your <em>Linux machine</em>.</h1>
+  <p class="sub">Creakboard takes a baseline of your computer, tells you what changed since, and checks PHP, Ollama, LiteLLM and Node.js against this week's published holes. It runs on your machine, reads only, and sends nothing about you to us or anyone else.</p>
+  <div class="install">
+    <p class="label">Install · Linux · Python 3.11+ · no sudo</p>
+    <div class="cmd"><pre id="cmd">curl -fsSL https://everysynthetic.org/creakboard/install.sh | sh</pre><button class="copy" type="button" data-copy="cmd">Copy</button></div>
+  </div>
+<!--BUY-->  <div class="plans-top">
+    <p><strong>Free forever</strong> for the whole program. <strong>Subscribe</strong> to get every new check the day it's verified, not 30 days later: Personal $5 a month or $50 a year per machine, Shop $15 a month for up to 10 machines. <a href="#price">Compare plans</a>.</p>
+    <p class="buy"><a class="btn" href="@BUY_PERSONAL_MONTHLY@" rel="noopener">Personal monthly</a><a class="btn" href="@BUY_PERSONAL_YEARLY@" rel="noopener">Personal yearly</a><a class="btn" href="@BUY_SHOP@" rel="noopener">Shop</a><a class="btn ghost" href="@PORTAL@" rel="noopener">Cancel or manage</a></p>
+    <p class="small">Cancel any time, one click, no questions. You keep paid updates to the end of the period you paid for.</p>
+  </div>
+<!--/BUY-->  <p class="small">Read the script before you run it: <a href="install.sh">install.sh</a> (checksums in <a href="SHA256SUMS">SHA256SUMS</a>). It downloads one file, checks its sha256, unpacks it into your home folder and adds the <code>creakboard</code> command. It needs nothing else installed and starts nothing. Tested on Arch, Ubuntu 24.04, Debian 12 and Fedora 42.</p>
+  <div class="limits">
+    <p>A creaky floorboard doesn't lock the door. It makes sure you hear the step. Know what Creakboard can't do:</p>
+    <ul>
+      <li><strong>It only sees live what you've laid bait for.</strong> Everything else is compared snapshot to snapshot, so a change shows up at the next check, not the moment it happens.</li>
+      <li><strong>It can't prove a machine wasn't broken into.</strong> An empty report means nothing it checks for changed.</li>
+      <li><strong>It doesn't replace updates.</strong> When a fix ships, install it.</li>
+      <li><strong>If the machine was already compromised when you took the baseline, the baseline includes it.</strong></li>
+    </ul>
+  </div>
+</header>
+
+<section aria-labelledby="week">
+  <h2 id="week"><span class="n">This week</span>PHP2Shell, three Ollama holes, a poisoned LiteLLM and a Node.js release</h2>
+  <p>If a Linux box of yours serves PHP websites, runs local AI models with Ollama, has LiteLLM installed, or runs Node.js (which many AI coding tools and MCP servers run on), these apply to you. <strong>Update first, whether or not you use Creakboard.</strong> Then Creakboard can show you what's actually installed, whether it's reachable from the network, and whether the usual signs of a break-in turned up after your baseline.</p>
+
+  <div class="card alert">
+    <h3><span class="badge b-crit">Critical</span>PHP2Shell · CVE-2026-109618, CVE-2026-109619</h3>
+    <p>Two holes in PHP (CVSS 4.0 score 9.2) that can let someone on the internet run code on a server that serves PHP: PHP-FPM, Apache with mod_php, php-cgi and others. If PHP answers web requests anywhere you're responsible for, even an old admin panel you forgot about, this applies.</p>
+    <dl class="facts">
+      <dt>Fixed in</dt><dd>PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35, or your distribution's update. Debian, Ubuntu, Red Hat and AlmaLinux shipped fixes, some without changing the number <code>php -v</code> prints: Ubuntu 24.04's fixed package still says 8.3.6.</dd>
+      <dt>Older PHP</dt><dd>8.1 and earlier have no upstream release. Check whether your vendor backported a fix.</dd>
+      <dt>Exploitation</dt><dd><strong>Being exploited.</strong> CISA added both holes to its Known Exploited Vulnerabilities list on 26 October (US federal agencies had until 29 October to fix them). Amazon's threat intelligence team reports attempts against its honeypots from 17 October and broad exploitation since the fix was published on 21 October. Free Creakboard users get every PHP2Shell update the same day.</dd>
+      <dt>Workaround</dt><dd><code>session.upload_progress.enabled = Off</code> only reduces CVE-2026-109619. It isn't a fix.</dd>
+    </dl>
+    <p><strong>What Creakboard checks</strong></p>
+    <ul>
+      <li>Your installed PHP version, from the package manager first. On Debian and Ubuntu it reads the installed package's own changelog to tell a patched build from an unpatched one. On Red Hat-family systems it tells you to check your vendor's notice instead of guessing.</li>
+      <li>Whether PHP is actually serving web requests (php-fpm, php-cgi, or Apache with PHP loaded).</li>
+      <li>What changed since your baseline: new or changed <code>.php</code>, <code>.phtml</code> or <code>.phar</code> files in web folders (scored higher in upload, cache or tmp folders), and <code>php.ini</code> changes. That includes a newly set <code>auto_prepend_file</code> or <code>auto_append_file</code>, a classic way to make every page run planted code.</li>
+    </ul>
+    <p class="small">Sources: <a href="https://www.php.net/archive/2026.php#2026-10-21-1">PHP</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching">CISA alert</a> · <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">Amazon Threat Intelligence</a> · <a href="https://ubuntu.com/security/notices/USN-8948-1">Ubuntu USN-8948-1</a> · <a href="https://security-tracker.debian.org/tracker/CVE-2026-109618">Debian tracker</a> · <a href="https://www.wiz.io/blog/php2shell-php-rce">Wiz</a> · <a href="https://sansec.io/research/php2shell">Sansec</a>. Links are to their own write-ups; none of them endorses Creakboard.</p>
+  </div>
+
+  <div class="card alert">
+    <h3><span class="badge b-ai">Local AI</span>Ollama · three holes</h3>
+    <p>Ollama is a popular way to run AI models at home or in a small shop. It's often opened up to the rest of the network so other machines can use it.</p>
+    <dl class="facts">
+      <dt>CVE-2026-103663</dt><dd>Path traversal through <code>/api/pull</code>. Affects 0.34.2 up to, but not including, 0.35.0. Fixed in 0.35.0. (<a href="https://cert.pl/en/posts/2026/10/CVE-2026-103663/">CERT Polska</a>)</dd>
+      <dt>CVE-2026-108836</dt><dd>Server-side request forgery in the pull API, reported up to 0.34.1 and fixed in 0.34.2. A public exploit is reported. (<a href="https://threatfrontier.com/articles/ollama-pull-api-ssrf-cve-2026-108836-exposed-servers-public-exploit">Threat Frontier</a>)</dd>
+      <dt>CVE-2026-7482</dt><dd>"Bleeding Llama", a memory leak that needs no login, fixed in 0.17.1. (<a href="https://www.cyera.com/research/bleeding-llama-critical-unauthenticated-memory-leak-in-ollama">Cyera</a>)</dd>
+      <dt>Do this</dt><dd>Update to 0.35.0 or newer, and keep Ollama listening on 127.0.0.1 unless other machines really need it.</dd>
+    </dl>
+    <p><strong>What Creakboard checks</strong></p>
+    <ul>
+      <li>Your installed Ollama version, from the package manager or by reading the program file. It never runs <code>ollama</code> and never sends it a request, not even on localhost.</li>
+      <li>Whether Ollama is listening beyond this computer.</li>
+      <li>New or changed files in Ollama's program folders, and odd files in its model folder.</li>
+    </ul>
+  </div>
+
+  <div class="card alert">
+    <h3><span class="badge b-crit">Malware</span>LiteLLM · poisoned releases</h3>
+    <p>LiteLLM is a popular Python package for talking to AI model services. On 21 October, version 1.107.0 on PyPI carried malware for about two hours before it was pulled. The vendor says it steals credentials, and it runs whenever Python starts, even if LiteLLM is never imported. GitHub's malware advisory also names versions 1.82.7 and 1.82.8.</p>
+    <dl class="facts">
+      <dt>Do this</dt><dd>If you find one of those versions: pin <code>litellm==1.106.2</code> (the vendor's pin), and change every password, key and token that machine could read.</dd>
+    </dl>
+    <p><strong>What Creakboard checks</strong></p>
+    <ul>
+      <li>Those three releases in the Python package folders it can read: your user's, <code>~/.venv</code>, <code>~/venv</code>, <code>~/.virtualenvs</code>, and the system's.</li>
+      <li>The <code>cook.pth</code> file the malware leaves, and a <code>sitecustomize.py</code> sitting beside it.</li>
+      <li>The poisoned Docker image, when its record is readable on disk. It never runs Docker or pip.</li>
+      <li>A separate bug in LiteLLM's proxy server (CVE-2026-114612): the affected versions and the fixed ones, 1.100.4, 1.101.3, 1.102.2, 1.103.1 and 1.104.0rc2. Versions 1.87 to 1.90 are affected only when a UI-login setting is on, which a read-only scan can't see, so they are not flagged.</li>
+      <li><code>creakboard fix</code> can move <code>cook.pth</code> aside, with a backup and an undo. Removing the package is up to you.</li>
+    </ul>
+    <p class="small">It doesn't search project folders' own virtualenvs, conda or pipx, and finding nothing is not proof the malware never ran. Sources: <a href="https://docs.litellm.ai/blog/security-incident-oct-21-2026">LiteLLM's incident post</a> · <a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45">proxy advisory GHSA-7hp6-4w63-5g45</a> · <a href="https://github.com/advisories/GHSA-92x9-889m-jgmw">GitHub advisory GHSA-92x9-889m-jgmw</a>.</p>
+  </div>
+
+  <div class="card alert">
+    <h3><span class="badge b-crit">High</span>Node.js · Brotli remote code execution</h3>
+    <p>On 21 October the Node.js project released fixes for ten vulnerabilities, four of them rated high. The most serious, CVE-2026-111497, is a memory-corruption flaw in the Brotli decoder behind Node's <code>zlib</code>: an application that decompresses Brotli data an attacker controls can be made to run code. Three more high-severity flaws affect how Node checks certificates and resolves host names (CVE-2026-105482, CVE-2026-105483, CVE-2026-106069). Node publishes no workaround, only the upgrade. Many AI coding tools and MCP servers run on Node.</p>
+    <dl class="facts">
+      <dt>Fixed in</dt><dd>Node.js 22.23.4, 24.22.1 and 26.12.1, or your distribution's update. Node 20 and older, and the odd-numbered lines 21, 23 and 25, get no fix at all.</dd>
+    </dl>
+    <p><strong>What Creakboard checks</strong></p>
+    <ul>
+      <li>Your installed Node.js version, from the package manager first and then from the program file. It never runs <code>node</code>.</li>
+      <li>Copies under <code>nvm</code>, Volta, fnm and pnpm, and in <code>/usr/local</code>, not only the system one.</li>
+      <li>End-of-life lines are flagged, a pre-release of a patched version still counts as unpatched, and a copy it can't read is reported instead of dropped.</li>
+    </ul>
+    <p class="small">When a distribution may have backported the fix without changing the version number, Creakboard says it can't confirm, instead of guessing. Source: <a href="https://nodejs.org/en/blog/vulnerability/october-2026-security-releases">the Node.js security release post</a>.</p>
+  </div>
+
+  <p>Its everyday checks also catch what usually comes next: new services, cron jobs, SSH keys, listening ports, accounts and admin-group changes, and programs connecting out from temporary or hidden folders.</p>
+  <p class="small">What it can't tell you about these holes: whether a request in flight was an attack, whether memory was read and nothing was written, or whether a web shell was already sitting in your web folder before your first baseline.</p>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how"><span class="n">How it works</span>Three steps</h2>
+  <ol class="steps">
+    <li><strong>Take a baseline.</strong> <code>creakboard --agents baseline</code> records how your computer looks right now: services, settings, ports, web folders, installed versions. Look at the first report before you trust it.</li>
+    <li><strong>Check whenever you like, or every hour.</strong> <code>creakboard report</code> compares the machine with your baseline and the advisory table. Every change gets a score from 0 to 100 from a fixed, published rule table. The scores aren't calibrated on real incidents yet, so expect some noise while you learn what's normal for your machine.</li>
+    <li><strong>Look and decide.</strong> Read the report in the terminal, or run <code>creakboard ui</code> for a page that only opens on your own computer (127.0.0.1, with a one-time token). If you like, a small model on your own machine can explain findings in plain English. That's off by default, and it can't change a score.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="what">
+  <h2 id="what"><span class="n">What it watches</span>The places things hide</h2>
+  <div class="grid">
+    <div class="card"><h3>Ways in and ways back</h3><p>Services and timers, cron and autostart entries, SSH keys and SSH settings, user accounts, admin groups, listening ports.</p></div>
+    <div class="card"><h3>AI coding tools</h3><p>MCP servers for Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Windsurf, Continue and VS Code, plus hooks, skills, plugins and git hooks. Helpful config files are a favorite place to hide a command.</p></div>
+    <div class="card"><h3>Packages</h3><p>Globally installed npm packages (and their install scripts) and pip packages installed for your user.</p></div>
+    <div class="card"><h3>PHP, Ollama and Node.js</h3><p>Versions, whether they're reachable from the network, new scripts in web folders, <code>php.ini</code> pre-load settings, Ollama's program and model folders, and the Node.js versions installed on the machine.</p></div>
+    <div class="card"><h3>Your network</h3><p>Router, DNS, the Wi-Fi network you're on, Bluetooth, and new devices your computer has seen on the LAN. It never scans the network.</p></div>
+    <div class="card"><h3>Connections out</h3><p>Which programs connect to other computers. It flags programs running from temporary, download or hidden folders, and remote-shell or Tor ports.</p></div>
+    <div class="card"><h3>Tripwires (opt-in)</h3><p>Fake keys and password files that only an intruder would open. A touch is logged in a hash-chained logbook, turns the report and the local page red, and the logbook exports as evidence. It never strikes back, blocks or deletes.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="never">
+  <h2 id="never"><span class="n">What it never does</span>Same weight as the features</h2>
+  <ul>
+    <li><strong>Never sends anything about you.</strong> No analytics, no telemetry, no account. If you allow update checks, it downloads one signed file a day from us, and that request carries nothing about you. With a subscription key, the check also carries the key and a random install id (made once, not a hardware fingerprint) so machines can be counted against your plan, and nothing about the machine.</li>
+    <li><strong>Never captures network traffic</strong>, and never scans or probes other machines.</li>
+    <li><strong>Never pokes your services to test them.</strong> It reads files, sockets and package records. No test payloads, and it never runs <code>ollama</code>.</li>
+    <li><strong>No network use unless you turn it on.</strong> There are three opt-in options: the daily update check (the installer asks), an alert to your own ntfy topic (counts and short codes, never file names), and a local model on 127.0.0.1 to explain findings.</li>
+    <li><strong>Never changes your computer while checking.</strong> Checks are read-only and run as your normal user.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="current">
+  <h2 id="current"><span class="n">Staying current</span>New holes after you install</h2>
+  <p>New holes get published every week. When you install, Creakboard asks whether to check for them once a day. Yes is the default, and you can change it any time with <code>creakboard updates on</code> or <code>off</code>.</p>
+  <ul>
+    <li><strong>What it fetches:</strong> one small file from everysynthetic.org, signed with a key that never leaves our own machine, so even a hacked website couldn't hand your copy a fake one. Creakboard checks the signature itself before it trusts a byte.</li>
+    <li><strong>New threat data is used automatically</strong>: new versions and CVEs for the things Creakboard already checks. It's data, never code.</li>
+    <li><strong>New Creakboard releases are announced, not installed.</strong> You'll see it in the report and on the local page, and as a push to your phone if you've set up ntfy. Updating is running the install line again.</li>
+    <li><strong>What goes out:</strong> one request a day with no ID, no version and nothing about your machine. Our web host sees your IP address, as with any download.</li>
+    <li><strong>With a subscription:</strong> the check runs twice a day against our licence server instead, carrying your key and the random install id, and only to that one address. If the server says no or can't be reached, Creakboard says why and uses the free feed. Nothing stops working.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="fix">
+  <h2 id="fix"><span class="n">Fixes</span>One at a time, with a backup and an undo</h2>
+  <p><code>creakboard fix</code> lists the remedies it knows for what it found. Nothing happens until you type yes for one specific fix. Each one shows exactly what it will change, saves a backup first, and prints its undo command.</p>
+  <ul>
+    <li>An update through your own package manager.</li>
+    <li>The partial PHP workaround. It writes the line itself only where it knows PHP will read it (Arch's PHP package); everywhere else it tells you where the line belongs.</li>
+    <li>Commenting out a newly set <code>auto_prepend_file</code> or <code>auto_append_file</code>.</li>
+    <li>Moving a new PHP file out of a web folder into quarantine.</li>
+  </ul>
+  <p>It never downloads anything itself, never calls sudo (it tells you when a fix needs root), and won't upgrade an end-of-life PHP for you. After a fix it checks again and says either "check now passes" or "still vulnerable".</p>
+</section>
+
+<section aria-labelledby="price">
+  <h2 id="price"><span class="n">Price</span>The program is free. Sooner data is what you pay for.</h2>
+  <p>Creakboard is open source and every check in it is yours to keep. A subscription buys new threat data from us the day we've checked it, instead of 30 days later. Both feeds are signed by the same offline key and checked by the same code.</p>
+<!--BUY-->  <div class="cancel">
+    <p><strong>Cancelling is one click.</strong> No phone call, no survey, no "are you sure" maze. Open the customer portal, sign in with the email you subscribed with, press Cancel. You keep paid updates to the end of the period you paid for, and you're never charged again.</p>
+    <p><a class="btn ghost" href="@PORTAL@" rel="noopener">Cancel or manage a subscription</a></p>
+  </div>
+<!--/BUY-->  <div class="grid plans">
+    <div class="card plan"><h3>Free</h3><p class="price">$0</p>
+      <ul>
+        <li>The whole program: baseline, report, local page, fixes, tripwires.</li>
+        <li>Holes being actively exploited: <strong>same day</strong>.</li>
+        <li>Everything else: 30 days after subscribers.</li>
+      </ul></div>
+    <div class="card plan"><h3>Personal</h3><p class="price">$5 a month<br>or $50 a year</p><p class="small">per machine</p>
+      <ul>
+        <li>Every new check the day it's verified, fetched twice a day.</li>
+        <li>Support by email from the people who wrote it.</li>
+      </ul>
+<!--BUY-->      <p class="buy"><a class="btn" href="@BUY_PERSONAL_MONTHLY@" rel="noopener">Subscribe monthly</a> <a class="btn" href="@BUY_PERSONAL_YEARLY@" rel="noopener">Subscribe yearly</a></p>
+<!--/BUY--></div>
+    <div class="card plan"><h3>Shop</h3><p class="price">$15 a month</p><p class="small">up to 10 machines</p>
+      <ul>
+        <li>Everything in Personal, for the shop's own machines.</li>
+        <li>7-day repair seats for customer machines on your bench. They don't use up your 10.</li>
+      </ul>
+<!--BUY-->      <p class="buy"><a class="btn" href="@BUY_SHOP@" rel="noopener">Subscribe</a></p>
+<!--/BUY--></div>
+  </div>
+<!--NOBUY-->  <p class="price">Subscriptions open soon. Until then, everyone gets every update the same day.</p>
+<!--/NOBUY--><!--BUY-->  <p class="small">Checkout is on Stripe's page; we never see your card. Your key arrives by email. Add it with <code>creakboard licence add CB1-…</code> and run <code>creakboard update-check</code>. Manage or cancel any time in the <a href="@PORTAL@" rel="noopener">customer portal</a>.</p>
+<!--/BUY-->  <p>Cancel any time; you keep access until the end of the period you paid for. The app you installed keeps working whether you subscribe or not.</p>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq"><span class="n">Questions</span>Asked and answered</h2>
+<!--BUY-->  <details open><summary>How do I cancel?</summary>
+    <p>Open the <a href="@PORTAL@" rel="noopener">customer portal</a>, sign in with the email you subscribed with (Stripe emails you a link), and press Cancel. That's all. The same link is in your key email. You keep paid updates to the end of the period you paid for, nothing is charged after that, and the program keeps working on the free feed. Stuck? Email us and we'll cancel it for you.</p></details>
+<!--/BUY-->  <details><summary>Does an empty report mean I'm fine?</summary>
+    <p>No. It means nothing changed among the files, settings, ports and versions Creakboard checks since your baseline. It can't see attacks in memory, unknown holes, traffic in flight, or anything that was already there when you took the baseline.</p></details>
+  <details><summary>Why not just patch?</summary>
+    <p>Patch first, always. Creakboard answers the other two questions you have on patch day: where is this software actually installed and reachable, and did anything change your configs, cron jobs, SSH keys or web folders before the update went in?</p></details>
+  <details><summary>Is this antivirus?</summary>
+    <p>No. It doesn't sit in the kernel, stop programs from running, or report to a cloud console. It takes a snapshot, compares it with the last one, scores the differences from a published table, and hands you the clipboard.</p></details>
+  <details><summary>What if the machine was already compromised when I took the baseline?</summary>
+    <p>Then the baseline contains it. The version and exposure checks don't depend on the baseline, so a vulnerable PHP or Ollama, or an exposed listener, is still reported. File and settings changes are only caught after the baseline.</p></details>
+  <details><summary>Does it need root?</summary>
+    <p>No. Every check runs as your normal user. Root is only needed if you apply a fix that changes system packages or system-wide settings, and Creakboard tells you so instead of calling sudo.</p></details>
+  <details><summary>Does the plain-English explanation send my data anywhere?</summary>
+    <p>No. It's off by default. When you turn it on, it talks only to a model running on your own computer through Ollama on 127.0.0.1. The explanation is for reading; it never changes a score.</p></details>
+  <details><summary>What happens if I don't subscribe?</summary>
+    <p>Your copy keeps working: your baseline, the local page, tripwires, fixes and every check you already have. Holes being actively exploited reach the free feed the same day. The subscription adds every other new check 30 days sooner, and support.</p></details>
+  <details><summary>Isn't it open source? Why pay?</summary>
+    <p>Yes, Apache-2.0, and it stays that way. You're paying for the work that happens after you install: reading new advisories, checking them, writing the rules and signing them, every day. The code is free; the watching is the job.</p></details>
+  <details><summary>What happens when my subscription ends?</summary>
+    <p>The next update check says so and falls back to the free feed. Nothing you already have is taken away, and the newer table you received stays.</p></details>
+  <details><summary>I fix computers for a living. How do repair seats work?</summary>
+    <p>From any of your shop's machines, ask for a seat with your shop key. It's good for 7 days on one customer machine and then lapses on its own, so a box on your bench gets current data without using one of your 10 machines or a customer subscription.</p></details>
+</section>
+</main>
+<footer>
+<!--BUY-->  <p><a href="@PORTAL@" rel="noopener">Cancel or manage a subscription</a></p>
+<!--/BUY-->  <p>Creakboard is made by <a href="https://everysynthetic.org/">Every Synthetic</a>, a small software shop in Mena, Arkansas. Questions or bug reports: <!--email_off--><a href="mailto:don@everysynthetic.org">don@everysynthetic.org</a><!--/email_off-->.</p>
+</footer>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.getAttribute('data-copy')).textContent;
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () {}); }
+  });
+});
+</script>
+</body>
+</html>

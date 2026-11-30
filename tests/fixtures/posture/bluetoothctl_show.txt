@@ -1,0 +1,16 @@
+Controller 00:00:5E:00:53:A0 (public)
+	Manufacturer: 0x000f (15)
+	Version: 0x0b (11)
+	Name: examplehost
+	Alias: examplehost
+	Class: 0x007c010c (8126732)
+	Powered: yes
+	PowerState: on
+	Discoverable: no
+	DiscoverableTimeout: 0x000000b4 (180)
+	Pairable: yes
+	UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+	Modalias: usb:v1D6Bp0246d0548
+	Discovering: no
+	Roles: central
+	Roles: peripheral

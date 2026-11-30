@@ -1,0 +1,7 @@
+include README.md RELEASE_NOTES_0.4.1.md RELEASE_NOTES_0.5.1.md RELEASE_NOTES_0.5.2.md RELEASE_NOTES_0.5.3.md OPEN_QUESTIONS.md NOTICE.txt LICENSE
+include src/sentinel_watch/advisories.json src/sentinel_watch/relay_ports.json
+recursive-include packaging *
+recursive-include tests *.py
+prune tests/__pycache__
+global-exclude __pycache__ *.pyc
+recursive-include tests *.json *.txt *.conf

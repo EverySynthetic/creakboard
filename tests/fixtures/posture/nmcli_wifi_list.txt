@@ -1,0 +1,4 @@
+no:NeighbourNet:00\:00\:5E\:00\:53\:30:WPA2:1:2412 MHz:35
+yes:Example\:Home:00\:00\:5E\:00\:53\:10:WPA2 WPA3:36:5180 MHz:78
+no:Example\:Home:00\:00\:5E\:00\:53\:11:WPA2 WPA3:6:2437 MHz:52
+no:CafeOpen:00\:00\:5E\:00\:53\:31:--:11:2462 MHz:60

@@ -1,0 +1,23 @@
+[Unit]
+Description=Creakboard tripwire watcher: writes down every touch of the bait files (it never blocks or strikes back)
+
+[Service]
+Type=simple
+# TEMPLATE: replace @CREAKBOARD_BIN@ with the absolute path of your creakboard command (see the README, section 'Tripwires').
+# Runs only after `creakboard tripwire plant`; exit 3 means nothing is planted, so it stays down instead of looping.
+ExecStart=@CREAKBOARD_BIN@ tripwire watch
+Restart=on-failure
+RestartPreventExitStatus=3
+RestartSec=30
+Nice=10
+# The watcher opens no port and no bait: it reads inotify events and /proc, and appends to its own logbook.
+# AF_INET/AF_INET6 are only for the ntfy push, if you configured one. No ProtectHome etc. here, for the reason given in
+# creakboard.service: in a user service they hide other processes' /proc entries from the hit snapshot.
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=default.target

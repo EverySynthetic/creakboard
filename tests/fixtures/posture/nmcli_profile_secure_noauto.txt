@@ -1,0 +1,3 @@
+802-11-wireless-security.key-mgmt:sae
+802-11-wireless.ssid:Guest Net
+connection.autoconnect:no

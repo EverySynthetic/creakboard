@@ -1,0 +1,11 @@
+# Constructed sample, not captured from a machine.
+Profili sull'interfaccia Wi-Fi:
+
+Profili dei criteri di gruppo (sola lettura)
+---------------------------------
+    <Nessuno>
+
+Profili utente
+-------------
+    Profilo tutti gli utenti     : Cafe
+    Profilo tutti gli utenti     : Lab

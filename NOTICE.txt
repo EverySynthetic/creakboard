@@ -1,0 +1,9 @@
+Creakboard
+Copyright 2026 EverySynthetic LLC, Mena, Arkansas (https://everysynthetic.org/)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The app is free. Every Synthetic's signed update feed and
+support are services, offered on their own terms.
+
+No warranty. Creakboard reports changes and known problems. It can miss things, and it cannot prove that a machine was not
+broken into. It sends nothing about you anywhere; it fetches Every Synthetic's signed update feed only if you agreed to
+daily update checks or ran `creakboard update-check`, and it pushes alerts only to an ntfy topic you configured yourself.

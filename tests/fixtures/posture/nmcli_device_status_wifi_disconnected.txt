@@ -1,0 +1,2 @@
+wlan0:wifi:disconnected
+enp3s0:ethernet:connected
